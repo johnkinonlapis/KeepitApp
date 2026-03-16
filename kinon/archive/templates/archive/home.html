@@ -1,0 +1,10 @@
+{% extends 'archive/base.html' %}
+{% block content %}
+<div class="page-head">
+  <h2>Welcome to KeepItApp</h2>
+</div>
+<div class="empty-state">
+  <p class="muted">Securely store and manage your personal files. Sign in to view and manage your archives.</p>
+  <p style="margin-top:12px;"><a class="button primary" href="{% url 'login' %}">Sign in</a></p>
+</div>
+{% endblock %}

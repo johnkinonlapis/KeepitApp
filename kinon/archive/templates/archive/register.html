@@ -1,0 +1,33 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2 class="auth-title">Create account</h2>
+      <p class="auth-sub">Register to start uploading and managing your files.</p>
+      <form method="post">
+        {% csrf_token %}
+        <label>Username
+          {{ form.username }}
+        </label>
+
+        <label>Email
+          {{ form.email }}
+        </label>
+
+        <label>Password
+          {{ form.password1 }}
+        </label>
+
+        <label>Confirm password
+          {{ form.password2 }}
+        </label>
+
+        <div class="auth-actions">
+          <button class="button primary" type="submit">Register</button>
+          <a class="button secondary" href="{% url 'login' %}">Back to login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2 class="auth-title">{% if form.instance.pk %}Edit{% else %}Upload{% endif %} File</h2>
+      <p class="auth-sub">{% if form.instance.pk %}Update details or replace the file below.{% else %}Upload a new file to your archive.{% endif %}</p>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Title
+          {{ form.title }}
+        </label>
+
+        <label>Description
+          {{ form.description }}
+        </label>
+
+        <label>File
+          {{ form.uploaded_file }}
+        </label>
+
+        {% if form.instance.pk and form.instance.uploaded_file %}
+          <p class="muted">Current file: <a class="link" href="{% url 'file_download' form.instance.pk %}">{{ form.instance.uploaded_file.name }}</a></p>
+        {% endif %}
+
+        <div class="auth-actions">
+          <button type="submit" class="button primary">Save</button>
+          <a class="button secondary" href="{% url 'file_list' %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

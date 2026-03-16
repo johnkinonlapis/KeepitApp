@@ -1,0 +1,23 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2 class="auth-title">Sign in</h2>
+      <form method="post">
+        {% csrf_token %}
+        <label>Username
+          <input type="text" name="username" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <div class="auth-actions">
+          <button type="submit" class="button primary">Sign in</button>
+          <a class="link muted" href="{% url 'password_reset' %}">Forgot password?</a>
+        </div>
+      </form>
+      <p class="small muted">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+    </div>
+  </div>
+{% endblock %}

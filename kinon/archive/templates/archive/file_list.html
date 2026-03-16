@@ -1,0 +1,65 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+  <div class="page-head">
+    <h2>My Files</h2>
+    <div class="page-controls">
+      <form method="get" class="search-form">
+        <input type="search" name="q" placeholder="Search title/description" value="{{ request.GET.q }}">
+        <button type="submit" class="button">Search</button>
+      </form>
+      <div class="actions">
+        <a class="button primary upload-btn" href="{% url 'file_create' %}" title="Upload file">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% if files %}
+    <div class="table-wrap">
+      <table class="files-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th class="col-desc">Description</th>
+            <th class="col-date">Uploaded</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in files %}
+            <tr>
+              <td class="title">{{ f.title }}</td>
+              <td class="col-desc muted">{{ f.description|default:'—'|truncatechars:80 }}</td>
+              <td class="col-date muted">{{ f.created_at|date:"M d, Y H:i" }}</td>
+              <td class="col-actions">
+                <a class="button secondary" href="{% url 'file_download' f.pk %}">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 21H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Download
+                </a>
+                <a class="button" href="{% url 'file_update' f.pk %}">Edit</a>
+                <form method="post" action="{% url 'file_delete' f.pk %}" class="confirm-delete" style="display:inline">{% csrf_token %}
+                  <button type="submit" class="button danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No files uploaded yet.</p>
+      <a class="button primary" href="{% url 'file_create' %}">Upload your first file</a>
+    </div>
+  {% endif %}
+
+{% endblock %}
